@@ -8,24 +8,33 @@ def pokemon_list(request):
     return render(request, 'pokedex/index.html', {'pokemons': pokemon_list})
 
 def pokemon_create(request):
+    total_no_time = Pokemon.objects.count()
+
     if request.method == 'POST':
         form = PokemonForm(request.POST)
-        pokemon = form.save(commit=False)
-        nome_buscar = pokemon.Name.lower()
-        response = requests.get(f'https://pokeapi.co/api/v2/pokemon/{nome_buscar}')
-        if response.status_code == 200:
-            data = response.json()
-            pokemon.pokedex_id = data['id']
-            pokemon.image_url = data['sprites']['front_default']
 
-            pokemon.save()
-            return redirect('pokemon_list')
-        else:
-                form.add_error('Name', 'Pokemon não encontrado na PokeAPI.')    
+        if total_no_time >= 6:
+            form = PokemonForm(request.POST)
+
+        elif form.is_valid():
+            nome_pokemon = form.cleaned_data['Name'].lower().strip()
+            response = requests.get(f'https://pokeapi.co/api/v2/pokemon/{nome_pokemon}')
+            
+            if response.status_code == 200:
+                dados = response.json()
+                pokemon = form.save(commit=False)
+                pokemon.Name = nome_pokemon.capitalize()
+                pokemon.pokedex_id = dados['id']
+                pokemon.Type = dados['types'][0]['type']['name'].capitalize()
+                pokemon.image_url = dados['sprites']['front_default']
+                pokemon.save()
+                return redirect('pokemon_list')
+            else:
+                form.add_error('Name', 'Pokémon não encontrado na PokéAPI.')
     else:
         form = PokemonForm()
-    return render(request, 'pokedex/pokemon_form.html', {'form': form})
 
+    return render(request, 'pokedex/pokemon_form.html', {'form': form, 'time_cheio': total_no_time >= 6})
 def pokemon_update(request, pk):
     pokemon = get_object_or_404(Pokemon, pk=pk)
     if request.method == 'POST':

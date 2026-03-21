@@ -8,6 +8,13 @@
 <body>
     <h1>Cadastro de Pokemon</h1>
 
+    {% if time_cheio %}
+        <div style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 20px;">
+            <strong>⚠️ Atenção:</strong> Seu time já tem 6 Pokémons. 
+            Você precisa <a href="{% url 'pokemon_list' %}">excluir um</a> para capturar outro.
+        </div>
+    {% endif %}
+
     <form method="post">
         {% csrf_token %}
         
