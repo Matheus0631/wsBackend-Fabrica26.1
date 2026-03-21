@@ -7,12 +7,21 @@
 </head>
 <body>
     <h1>Pokedex</h1>
-    <div class="pokedex-container">
+    <a href="{% url 'pokemon_create' %}" style="display: block; margin-bottom: 20px;">+ Capturar Novo Pokémon</a>
+   <div class="pokedex-container">
         {% for pokemon in pokemons %}
-            <div class="pokemon-card">
-                <h2>{{ pokemon.Name }}</h2>
+            <div class="pokemon-card" style="border: 1px solid #ddd; padding: 10px; margin: 10px; display: inline-block; text-align: center;">
+                <img src="{{ pokemon.image_url }}" alt="{{ pokemon.Name }}" style="width: 100px;">
+                
+                <h2>#{{ pokemon.pokedex_id|default:"???" }} - {{ pokemon.Name }}</h2>
+                
                 <p>Type: {{ pokemon.Type }}</p>
                 <p>Level: {{ pokemon.Level }}</p>
+
+                <div class="actions">
+                    <a href="{% url 'pokemon_update' pokemon.pk %}">Editar</a>
+                    <a href="{% url 'pokemon_delete' pokemon.pk %}" style="color: red;">Excluir</a>
+                </div>
             </div>
         {% empty %}
             <p>Nenhum pokemon registrado.</p>
