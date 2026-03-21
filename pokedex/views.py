@@ -5,7 +5,7 @@ from .forms import PokemonForm
 
 def pokemon_list(request):
     pokemon_list = Pokemon.objects.all()
-    return render(request, 'pokemon_list.html', {'pokemon_list': pokemon_list})
+    return render(request, 'index.html', {'pokemons': pokemon_list})
 
 def pokemon_create(request):
     if request.method == 'POST':
@@ -18,14 +18,14 @@ def pokemon_create(request):
     return render(request, 'pokemon_form.html', {'form': form})
 
 def pokemon_update(request, pk):
-    Pokemon = Pokemon.objects.get(pk=pk)
+    pokemon = Pokemon.objects.get(pk=pk)
     if request.method == 'POST':
         form = PokemonForm(request.POST, instance=Pokemon)
         if form.is_valid():
             form.save()
             return redirect('pokemon_list')
     else:
-        form = PokemonForm(instance=pokemon)
+        form = PokemonForm(instance=Pokemon)
     return render(request, 'pokemon_form.html', {'form': form})
 
 # Create your views here.

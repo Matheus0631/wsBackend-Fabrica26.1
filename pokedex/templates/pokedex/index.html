@@ -10,9 +10,9 @@
     <div class="pokedex-container">
         {% for pokemon in pokemons %}
             <div class="pokemon-card">
-                <h2>{{ pokemon.name }}</h2>
-                <p>Type: {{ pokemon.type }}</p>
-                <p>Level: {{ pokemon.level }}</p>
+                <h2>{{ pokemon.Name }}</h2>
+                <p>Type: {{ pokemon.Type }}</p>
+                <p>Level: {{ pokemon.Level }}</p>
             </div>
         {% empty %}
             <p>Nenhum pokemon registrado.</p>

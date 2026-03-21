@@ -4,4 +4,4 @@ from .models import Pokemon
 class PokemonForm(forms.ModelForm):
     class Meta:
         model = Pokemon
-        fields = ['name', 'type', 'level']
+        fields = ['Name', 'Type', 'Level']
