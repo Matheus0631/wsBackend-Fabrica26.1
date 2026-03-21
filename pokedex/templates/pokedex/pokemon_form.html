@@ -1,29 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulário de Pokémon</title>
+    <title>Capturar Pokémon</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background-color: #f0f0f0; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .form-card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 400px; border-top: 10px solid #3b4cca; }
+        h1 { color: #333; text-align: center; margin-bottom: 20px; }
+        p { margin-bottom: 15px; }
+        input[type="text"], input[type="number"] { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        
+        .btn-save { width: 100%; background: #3b4cca; color: white; padding: 12px; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 1em; transition: 0.3s; }
+        .btn-save:hover { background: #2a3a9a; }
+        .btn-save:disabled { background: #ccc; cursor: not-allowed; }
+
+        .errorlist { color: #ff4d4d; list-style: none; padding: 0; font-weight: bold; font-size: 0.9em; }
+        .alert-full { background: #ffe6e6; color: #d9534f; padding: 15px; border-radius: 5px; border: 1px solid #d43f3a; margin-bottom: 20px; text-align: center; }
+        .back-link { display: block; text-align: center; margin-top: 15px; color: #888; text-decoration: none; font-size: 0.9em; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
 </head>
 <body>
-    <h1>Cadastro de Pokemon</h1>
 
-    {% if time_cheio %}
-        <div style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 20px;">
-            <strong>⚠️ Atenção:</strong> Seu time já tem 6 Pokémons. 
-            Você precisa <a href="{% url 'pokemon_list' %}">excluir um</a> para capturar outro.
-        </div>
-    {% endif %}
+    <div class="form-card">
+        <h1>Capturar Pokémon</h1>
 
-    <form method="post">
-        {% csrf_token %}
-        
-        {{ form.as_p }}
+        {% if time_cheio %}
+            <div class="alert-full">
+                <strong>Time Cheio!</strong><br>
+                Você já tem 6 Pokémons. Solte um para capturar novos.
+            </div>
+        {% endif %}
 
-        <button type="submit">Salvar</button>
-    </form>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
 
-    <br>
-    <a href="{% url 'pokemon_list' %}">Voltar para a lista</a>
+            <button type="submit" class="btn-save" {% if time_cheio %}disabled{% endif %}>
+                {% if time_cheio %}Limite Atingido{% else %}Adicionar à Pokedex{% endif %}
+            </button>
+        </form>
+
+        <a href="{% url 'pokemon_list' %}" class="back-link">Voltar para a lista</a>
+    </div>
+
 </body>
 </html>

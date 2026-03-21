@@ -9,5 +9,7 @@ class Pokemon(models.Model):
 
     def __str__(self):
         return self.Name
+    
+
 
 # Create your models here.

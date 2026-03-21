@@ -1,31 +1,77 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pokedex</title>
+    <title>Minha Pokedex </title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background-color: #f0f0f0; display: flex; flex-direction: column; align-items: center; }
+        h1 { color: #333; margin-top: 20px; }
+        
+        .pokedex-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
+            gap: 20px; 
+            width: 90%; 
+            max-width: 1000px; 
+            margin-top: 30px;
+        }
+
+        .pokemon-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s;
+            position: relative;
+            border: 5px solid #ccc;
+        }
+        .pokemon-card:hover { transform: scale(1.05); }
+
+        .type-grass { border-color: #78C850; background-color: #f7fff2; }
+        .type-fire { border-color: #F08030; background-color: #fff5ed; }
+        .type-water { border-color: #6890F0; background-color: #f0f5ff; }
+        .type-bug { border-color: #A8B820; background-color: #f9ffe0; }
+        .type-normal { border-color: #A8A878; background-color: #fcfcfc; }
+        .type-poison { border-color: #A040A0; background-color: #fdf2ff; }
+
+        .pokemon-image { width: 120px; height: 120px; }
+        .pokemon-id { color: #888; font-size: 0.9em; font-weight: bold; }
+        .pokemon-name { font-size: 1.4em; text-transform: capitalize; margin: 10px 0; }
+        
+        .btn-add { background: #3b4cca; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; margin-bottom: 20px; }
+        .actions { margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px; }
+        .actions a { text-decoration: none; font-size: 0.9em; margin: 0 5px; color: #555; }
+        .btn-delete { color: #ff4d4d !important; }
+    </style>
 </head>
 <body>
-    <h1>Pokedex</h1>
-    <a href="{% url 'pokemon_create' %}" style="display: block; margin-bottom: 20px;">+ Capturar Novo Pokémon</a>
-   <div class="pokedex-container">
+
+    <h1>Pokédex</h1>
+    
+    <a href="{% url 'pokemon_create' %}" class="btn-add">+ Capturar Novo Pokémon</a>
+
+    <div class="pokedex-grid">
         {% for pokemon in pokemons %}
-            <div class="pokemon-card" style="border: 1px solid #ddd; padding: 10px; margin: 10px; display: inline-block; text-align: center;">
-                <img src="{{ pokemon.image_url }}" alt="{{ pokemon.Name }}" style="width: 100px;">
+            <div class="pokemon-card type-{{ pokemon.Type|lower }}">
+                <span class="pokemon-id">#{{ pokemon.pokedex_id }}</span>
                 
-                <h2>#{{ pokemon.pokedex_id|default:"???" }} - {{ pokemon.Name }}</h2>
+                {% if pokemon.image_url %}
+                    <img src="{{ pokemon.image_url }}" alt="{{ pokemon.Name }}" class="pokemon-image">
+                {% endif %}
                 
-                <p>Type: {{ pokemon.Type }}</p>
-                <p>Level: {{ pokemon.Level }}</p>
+                <h3 class="pokemon-name">{{ pokemon.Name }}</h3>
+                <p>Tipo: <strong>{{ pokemon.Type }}</strong> | Nível: {{ pokemon.Level }}</p>
 
                 <div class="actions">
                     <a href="{% url 'pokemon_update' pokemon.pk %}">Editar</a>
-                    <a href="{% url 'pokemon_delete' pokemon.pk %}" style="color: red;">Excluir</a>
+                    <a href="{% url 'pokemon_delete' pokemon.pk %}" class="btn-delete">Soltar</a>
                 </div>
             </div>
         {% empty %}
-            <p>Nenhum pokemon registrado.</p>
+            <p>Seu time está vazio. Vá caçar alguns pokémons!</p>
         {% endfor %}
     </div>
+
 </body>
 </html>

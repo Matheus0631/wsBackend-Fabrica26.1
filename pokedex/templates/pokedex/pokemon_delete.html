@@ -1,17 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Confirmar Exclusão</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background-color: #f0f0f0; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .delete-card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; border-top: 10px solid #ff4d4d; }
+        h1 { color: #d9534f; }
+        .pkmn-name { color: #333; font-weight: bold; font-size: 1.2em; text-transform: capitalize; }
+        .btn-confirm { width: 100%; background: #ff4d4d; color: white; padding: 12px; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; margin-top: 20px; transition: 0.3s; }
+        .btn-confirm:hover { background: #c9302c; }
+        .btn-cancel { display: block; margin-top: 15px; color: #888; text-decoration: none; }
+    </style>
 </head>
 <body>
-    <h1>Confirmar Exclusão de Pokémon</h1>
-    <p>Tem certeza que deseja excluir o Pokémon "{{ pokemon.Name }}"?</p>
-    <form method="post">
-        {% csrf_token %}
-        <button type="submit">Sim, excluir</button>
-    </form>
-    <a href="{% url 'pokemon_list' %}">Cancelar</a>
+
+    <div class="delete-card">
+        <h1>Soltar Pokémon?</h1>
+        <p>Tem certeza que deseja soltar o <span class="pkmn-name">{{ pokemon.Name }}</span> na natureza?</p>
+        
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn-confirm">Sim, soltar Pokémon</button>
+        </form>
+
+        <a href="{% url 'pokemon_list' %}" class="btn-cancel">Não, manter no time</a>
+    </div>
+
 </body>
 </html>
